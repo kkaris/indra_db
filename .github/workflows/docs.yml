@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - ghpages-docs
+      - forked-ghpages-docs
 
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r doc/requirements.txt
       - name: Build documentation
+        env:
+          DOCS_BASEURL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: sphinx-build -b html doc doc/_build/html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
